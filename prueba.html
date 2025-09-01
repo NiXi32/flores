@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Estilos para las flores - MÁS LLAMATIVAS Y SIN TALLOS */
+        .flower {
+            position: absolute;
+            transition: opacity 1s ease, transform 1.5s ease;
+            filter: drop-shadow(0 0 5px rgba(255, 235, 59, 0.7));
+            z-index: 10;
+        }
+
+        .flower-inner {
+            position: relative;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .petals {
+            width: 60px; /* Más grandes */
+            height: 60px; /* Más grandes */
+            position: relative;
+            animation: rotating 15s linear infinite;
+        }
+
+        .petal {
+            position: absolute;
+            width: 30px; /* Más grandes */
+            height: 30px; /* Más grandes */
+            background: #FFD700; /* Amarillo más vibrante */
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+            box-shadow: 
+                0 0 10px #FFEB3B,
+                0 0 15px rgba(255, 235, 59, 0.6),
+                inset 0 0 10px rgba(255, 215, 0, 0.8); /* Efecto de brillo interno */
+            border: 1px solid rgba(255, 204, 0, 0.5); /* Borde para definición */
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(60deg); }
+        .petal:nth-child(3) { transform: rotate(120deg); }
+        .petal:nth-child(4) { transform: rotate(180deg); }
+        .petal:nth-child(5) { transform: rotate(240deg); }
+        .petal:nth-child(6) { transform: rotate(300deg); }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px; /* Más grande */
+            height: 20px; /* Más grande */
+            background: #FF8C00; /* Naranja más intenso */
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px #FF9800,
+                0 0 15px rgba(255, 152, 0, 0.7),
+                inset 0 0 8px rgba(255, 140, 0, 0.9); /* Efecto de brillo */
+            border: 1px solid rgba(255, 140, 0, 0.7);
+        }
+
+        /* Estilos para el mensaje central */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            max-width: 80%;
+        }
+
+        .message h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: fadeIn 2s ease-in-out, pulse 4s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 235, 59, 0.7);
+        }
+
+        .message p {
+            font-size: 1.5rem;
+            animation: fadeIn 3s ease-in-out, colorChange 6s ease-in-out infinite;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes colorChange {
+            0% { color: #ffffff; }
+            50% { color: #ffeb3b; }
+            100% { color: #ffffff; }
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes rotating {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Efecto de brillo intermitente para las flores */
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 5px rgba(255, 235, 59, 0.7)); }
+            50% { filter: drop-shadow(0 0 15px rgba(255, 235, 59, 0.9)); }
+            100% { filter: drop-shadow(0 0 5px rgba(255, 235, 59, 0.7)); }
+        }
+
+        .flower {
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .message h1 {
+                font-size: 1.8rem;
+            }
+            
+            .message p {
+                font-size: 1.2rem;
+            }
+            
+            .petals {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .petal {
+                width: 25px;
+                height: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="message">
+            <h1>Tal vez no sean reales, pero no te quedas sin tus flores</h1>
+            <p>Te amo</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('container');
+            const flowers = [];
+            const maxFlowers = 15;
+            
+            // Función para crear una flor
+            function createFlower() {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                
+                const flowerInner = document.createElement('div');
+                flowerInner.className = 'flower-inner';
+                
+                const petals = document.createElement('div');
+                petals.className = 'petals';
+                
+                // Crear pétalos
+                for (let i = 0; i < 6; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petals.appendChild(petal);
+                }
+                
+                const center = document.createElement('div');
+                center.className = 'center';
+                
+                flowerInner.appendChild(petals);
+                flowerInner.appendChild(center);
+                flower.appendChild(flowerInner);
+                
+                return flower;
+            }
+            
+            // Función para colocar flores aleatoriamente
+            function placeRandomFlowers() {
+                // Eliminar flores existentes
+                flowers.forEach(flower => {
+                    if (flower.parentNode) {
+                        flower.parentNode.removeChild(flower);
+                    }
+                });
+                flowers.length = 0;
+                
+                // Crear nuevas flores
+                const flowerCount = Math.floor(Math.random() * maxFlowers) + 5;
+                
+                for (let i = 0; i < flowerCount; i++) {
+                    const flower = createFlower();
+                    
+                    // Posición aleatoria
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    
+                    // Tamaño aleatorio
+                    const size = Math.random() * 0.7 + 0.5;
+                    
+                    flower.style.left = `${x}%`;
+                    flower.style.top = `${y}%`;
+                    flower.style.transform = `scale(${size})`;
+                    flower.style.opacity = '0';
+                    
+                    container.appendChild(flower);
+                    flowers.push(flower);
+                    
+                    // Aparecer con retardo aleatorio
+                    setTimeout(() => {
+                        flower.style.opacity = '1';
+                    }, Math.random() * 500);
+                }
+            }
+            
+            // Función para hacer desaparecer las flores
+            function removeFlowers() {
+                flowers.forEach(flower => {
+                    flower.style.opacity = '0';
+                });
+                
+                setTimeout(() => {
+                    placeRandomFlowers();
+                }, 1000);
+            }
+            
+            // Inicializar
+            placeRandomFlowers();
+            
+            // Ciclo de aparición/desaparición
+            setInterval(removeFlowers, 2000);
+            
+            // Reajustar posición de flores al redimensionar
+            window.addEventListener('resize', placeRandomFlowers);
+        });
+    </script>
+</body>
+</html>
